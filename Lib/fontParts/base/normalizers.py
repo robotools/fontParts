@@ -824,7 +824,7 @@ def normalizeAnchor(value: BaseAnchor) -> BaseAnchor:
     return normalizeInternalObjectType(value, BaseAnchor, "Anchor")
 
 
-def normalizeAnchorName(value: str) -> str:
+def normalizeAnchorName(value: str | None) -> str | None:
     """Normalize an anchor name.
 
     :param value: The anchor name to normalize as a non-empty :class:`str`,
