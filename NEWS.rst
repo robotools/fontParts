@@ -1,3 +1,8 @@
+1.1.2 (released 2026-12-2)
+--------------------------
+- Allow anchor names to be `None`, thanks @typemytype! (#946)
+
+
 1.1.1 (released 2026-07-9)
 --------------------------
 - Include os.PathLike in path types, thanks @adbac! (#940)
