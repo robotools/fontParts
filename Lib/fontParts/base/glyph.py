@@ -1870,7 +1870,7 @@ class BaseGlyph(
 
     def _appendAnchor(
         self,  # type: ignore[return]
-        name: str,
+        name: str | None,
         position: CoordinateLike | None,
         color: RGBALike | None,
         identifier: str | None,
