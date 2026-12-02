@@ -197,7 +197,7 @@ class RGlyph(RBaseObject, BaseGlyph):
 
     def _appendAnchor(
         self,
-        name: str,
+        name: str | None,
         position: CoordinateLike | None = None,
         color: RGBALike | None = None,
         identifier: str | None = None,

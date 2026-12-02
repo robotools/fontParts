@@ -1856,10 +1856,9 @@ class BaseGlyph(
                 }
                 if anchor.identifier not in existing:
                     identifier = anchor.identifier
-        if name is not None:
-            name = normalizers.normalizeAnchorName(name)
-        else:
-            raise ValueError("Name can not be None.")
+
+        name = normalizers.normalizeAnchorName(name)
+
         if position is not None:
             position = normalizers.normalizeCoordinateTuple(position)
         if color is not None:
@@ -1871,7 +1870,7 @@ class BaseGlyph(
 
     def _appendAnchor(
         self,  # type: ignore[return]
-        name: str,
+        name: str | None,
         position: CoordinateLike | None,
         color: RGBALike | None,
         identifier: str | None,
