@@ -474,14 +474,14 @@ class BaseKerning(BaseDict, DeprecatedKerning, RemovedKerning):
     def get(
         self, pair: KerningPairLike, default: IntFloatType | None = None
     ) -> IntFloatType | None:
-        """Get the value for the given kerning pair.
+        """Get the stored value for this exact kerning pair.
 
-        If the given `pair` is not found, The specified `default` will be returned.
+        If the pair has no entry of its own, return the default. Use
+        :meth:`find` to include values inherited from kerning groups.
 
         :param pair: The pair to get as a :class:`tuple` of two :class:`str` values.
         :param default: The optional default value to return if the `pair` is not found.
-        :return: A :class:`tuple` of two :class:`str` values representing the value for
-            the given `pair`, or the `default` value if the `pair` is not found.
+        :return: The numeric kerning value, or the default if no value is found.
 
         Example::
 
@@ -512,13 +512,19 @@ class BaseKerning(BaseDict, DeprecatedKerning, RemovedKerning):
 
         :param pair: The pair to get as a :class:`tuple` of two :class:`str` values.
         :param default: The optional default value to return if the `pair` is not found.
-        :return: A :class:`tuple` of two :class:`str` values representing the value for
-            the given `pair`, or the `default` value if the `pair` is not found.
+        :return: The numeric kerning value, or the default if no value is found.
 
         Example::
 
-            >>> font.kerning.find(("A", "V"))
-            -25
+            >>> font.groups["public.kern1.A"] = ["A", "Aacute"]
+            >>> font.kerning["public.kern1.A", "V"] = -40
+            >>> font.kerning.get(("Aacute", "V")) is None
+            True
+            >>> font.kerning.find(("Aacute", "V"))
+            -40
+            >>> font.kerning["Aacute", "V"] = 0
+            >>> font.kerning.find(("Aacute", "V"))
+            0
 
         """
         pair = normalizers.normalizeKerningKey(pair)
@@ -536,8 +542,7 @@ class BaseKerning(BaseDict, DeprecatedKerning, RemovedKerning):
 
         :param pair: The pair to get as a :class:`tuple` of two :class:`str` values.
         :param default: The optional default value to return if the `pair` is not found.
-        :return: A :class:`tuple` of two :class:`str` values representing the value for
-            the given `pair`, or the `default` value if the `pair` is not found.
+        :return: The numeric kerning value, or the default if no value is found.
 
         .. note::
 
