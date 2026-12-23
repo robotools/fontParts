@@ -1026,6 +1026,26 @@ def normalizeCoordinateTuple(value: CoordinateLike) -> Coordinate:
     return (x, y)
 
 
+def normalizeTransformedCoordinateTuple(value: CoordinateLike) -> Coordinate:
+    """Normalize the result of a transformation as a coordinate tuple.
+
+    Transformation matrices are normalized to floats, so transformed
+    coordinates always come back as floats. Whole number results are
+    converted back to int so that a transformation does not upgrade
+    int coordinates to float (#425, #650).
+
+    :param value: The coordinate tuple to normalize.
+    :return: A tuple of two int or float values.
+
+    """
+    x, y = normalizeCoordinateTuple(value)
+    if isinstance(x, float) and x.is_integer():
+        x = int(x)
+    if isinstance(y, float) and y.is_integer():
+        y = int(y)
+    return (x, y)
+
+
 def normalizeBoundingBox(value: BoundingBoxLike) -> BoundingBox:
     """Normalize a bounding box.
 

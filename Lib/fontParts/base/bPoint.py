@@ -633,7 +633,10 @@ class BaseBPoint(
         bcpOut = absoluteBCPOut(anchor, self.bcpOut)
         points = [bcpIn, anchor, bcpOut]
         t = transform.Transform(*matrix)
-        bcpIn, anchor, bcpOut = t.transformPoints(points)
+        bcpIn, anchor, bcpOut = [
+            normalizers.normalizeTransformedCoordinateTuple(point)
+            for point in t.transformPoints(points)
+        ]
         x, y = anchor
         self._point.x = x
         self._point.y = y

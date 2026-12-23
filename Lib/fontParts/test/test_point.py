@@ -554,6 +554,14 @@ class TestPoint(unittest.TestCase):
         point.moveBy((-1, 2))
         self.assertEqual((point.x, point.y), (100.0, 204.0))
 
+    def test_moveBy_keeps_int_coordinates(self):
+        # #425: whole number results should not be upgraded to float
+        point = self.getPoint_generic()
+        point.moveBy((10, 0))
+        self.assertEqual((point.x, point.y), (111, 202))
+        self.assertIsInstance(point.x, int)
+        self.assertIsInstance(point.y, int)
+
     def test_moveBy_invalid_one_string_value(self):
         point = self.getPoint_generic()
         with self.assertRaises(TypeError):

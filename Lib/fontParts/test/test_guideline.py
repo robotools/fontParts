@@ -513,6 +513,14 @@ class TestGuideline(unittest.TestCase):
         self.assertEqual(guideline.y, 4)
         self.assertAlmostEqual(guideline.angle, 45.000, places=3)
 
+    def test_position_keeps_int_coordinates(self):
+        # #650: setting position goes through moveBy
+        guideline = self.getGuideline_generic()
+        guideline.position = (3, 4)
+        self.assertEqual(guideline.position, (3, 4))
+        self.assertIsInstance(guideline.x, int)
+        self.assertIsInstance(guideline.y, int)
+
     def test_moveBy_invalid_one_string_value(self):
         guideline = self.getGuideline_transform()
         with self.assertRaises(TypeError):
