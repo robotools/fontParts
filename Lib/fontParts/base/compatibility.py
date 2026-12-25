@@ -348,6 +348,15 @@ class GlyphCompatibilityReporter(BaseCompatibilityReporter):
                 object2Order=[c.baseGlyph for c in glyph2.components],
             )
             report.append(self.formatWarningString(text))
+        if self.componentDifferences and not self.componentOrderDifference:
+            for index, name1, name2 in self.componentDifferences:
+                left = name1 if name1 is not None else "no component"
+                right = name2 if name2 is not None else "no component"
+                text = (
+                    f"{self.glyph1Name} has component {left} at index {index} | "
+                    f"{self.glyph2Name} has component {right} at index {index}"
+                )
+                report.append(self.formatWarningString(text))
         for name in self.componentsMissingFromGlyph2:
             text = self.reportDifferences(
                 object1Name=self.glyph1Name,

@@ -1158,6 +1158,21 @@ class TestGlyph(unittest.TestCase):
         self.assertEqual(report.componentsMissingFromGlyph1, ["a", "b"])
         self.assertEqual(report.componentsMissingFromGlyph2, ["x", "y"])
 
+    def test_isCompatible_components_report_index_differences(self):
+        glyph1, _ = self.objectGenerator("glyph")
+        glyph1.appendComponent("x")
+        glyph1.appendComponent("y")
+        glyph2, _ = self.objectGenerator("glyph")
+        glyph2.appendComponent("a")
+        glyph2.appendComponent("b")
+        is_compatible, report = glyph1.isCompatible(glyph2)
+        self.assertFalse(is_compatible)
+        text = report.report()
+        self.assertIn("component x at index 0", text)
+        self.assertIn("component a at index 0", text)
+        self.assertIn("component y at index 1", text)
+        self.assertIn("component b at index 1", text)
+
     # -------------
     # Interpolation
     # -------------
