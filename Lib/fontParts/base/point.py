@@ -579,7 +579,9 @@ class BasePoint(
 
         """
         t = transform.Transform(*matrix)
-        x, y = t.transformPoint((self.x, self.y))
+        x, y = normalizers.normalizeTransformedCoordinateTuple(
+            t.transformPoint((self.x, self.y))
+        )
         self.x = x
         self.y = y
 
