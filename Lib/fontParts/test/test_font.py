@@ -718,8 +718,14 @@ class TestFont(unittest.TestCase):
 
     def test_copy(self):
         font = self.getFont_glyphs()
+        font["A"].width = 300
         copy = font.copy()
+        self.assertIsNot(copy, font)
+        self.assertIsNot(copy.naked(), font.naked())
         self.assertCountEqual(font.keys(), copy.keys())
+        self.assertEqual(copy["A"].width, 300)
+        copy["A"].width = 500
+        self.assertEqual(font["A"].width, 300)
 
         font = self.getFont_glyphs()
         font.defaultLayer.name = "hello"
@@ -727,15 +733,36 @@ class TestFont(unittest.TestCase):
         self.assertCountEqual(font.keys(), copy.keys())
         self.assertEqual(font.defaultLayerName, copy.defaultLayerName)
 
-        font = self.getFont_guidelines()
-        copy = font.copy()
-        self.assertEqual(copy.selectedGuidelines, font.selectedGuidelines)
+    def test_copy_guidelines(self):
+        source = self.getFont_guidelines()
+        copy = source.copy()
+        self.assertEqual(copy.selectedGuidelines, source.selectedGuidelines)
+        self._checkCopiedGuidelines(source, copy)
+
+    def test_copyData_guidelines(self):
+        source = self.getFont_guidelines()
+        target, _ = self.objectGenerator("font")
+        target.copyData(source)
+        self._checkCopiedGuidelines(source, target)
+
+    def _checkCopiedGuidelines(self, source, target):
+        self.assertEqual(len(target.guidelines), 2)
+        for original, copied in zip(source.guidelines, target.guidelines):
+            self.assertIsNot(copied.naked(), original.naked())
+            self.assertEqual(copied.position, original.position)
+            self.assertEqual(copied.angle, original.angle)
+            self.assertEqual(copied.name, original.name)
+        target.guidelines[0].position = (10, 20)
+        self.assertEqual(source.guidelines[0].position, (1, 2))
 
     def test_copyData_source_layer_not_in_layerOrder(self):
         source = self.getFont_layers()
         font, _ = self.objectGenerator("font")
         font.copyData(source)
         self.assertIn("layer A", font.layerOrder)
+        self.assertIsNot(
+            font.getLayer("layer A").naked(), source.getLayer("layer A").naked()
+        )
 
     # generate
 
